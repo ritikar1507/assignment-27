@@ -3,7 +3,6 @@ services:
   # ── 1. MongoDB ──────────────────────────────────────────────────────────────
   mongo:
     image: mongo:7
-    container_name: assn27_mongo
     restart: unless-stopped
     volumes:
       - mongo_data:/data/db
@@ -21,7 +20,6 @@ services:
     build:
       context: ./server
       dockerfile: Dockerfile
-    container_name: assn27_server
     restart: unless-stopped
     ports:
       - "5000:5000"
@@ -39,7 +37,6 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
-    container_name: assn27_client
     restart: unless-stopped
     ports:
       - "80:80"
